@@ -20,7 +20,7 @@ values (
   'sales@riverstone.example.com',
   '+27 21 000 0000',
   'referrals@hellobond.example.com',
-  '{"colours": {"background": "#ffffff", "text": "#000000", "accent": "#ffe600"}, "heading_font": "script"}'::jsonb,
+  '{"colours": {"background": "#ffffff", "text": "#000000", "accent": "#ffe600"}, "heading_font": "script", "signature_name": "Rina Owner", "brokerage": "Riverstone Demo Realty (fictional)"}'::jsonb,
   true
 );
 
@@ -37,7 +37,23 @@ values (
   'riverstone',
   '{"colours": {"background": "#ffffff", "text": "#000000", "accent": "#ffe600"}, "heading_font": "script"}'::jsonb,
   'live',
-  '{"visible_stand_statuses": ["available", "reserved"], "noindex": true}'::jsonb
+  $json${
+    "visible_stand_statuses": ["available", "reserved"],
+    "noindex": true,
+    "content": {
+      "tagline": "A practice estate for demos (fictional)",
+      "intro": ["Riverstone Estate is a made-up development used to try out and demonstrate the platform. Nothing here is for sale."],
+      "location": {"title": "Riverstone (fictional)", "text": "A fictional riverside town."},
+      "highlights": ["48 stands in two phases", "Three house designs"],
+      "journey": [
+        {"title": "Reserve and sign", "text": "Choose a stand and reserve it for 14 days."},
+        {"title": "Bond approval", "text": "Get your bond approved."},
+        {"title": "Transfer", "text": "The stand registers to you."},
+        {"title": "Build", "text": "Your home is built."}
+      ],
+      "fine_print": ["Demo data only."]
+    }
+  }$json$::jsonb
 );
 
 insert into public.house_options (

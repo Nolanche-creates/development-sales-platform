@@ -23,6 +23,17 @@ The full brief is in [CLAUDE.md](CLAUDE.md). Choices made along the way are in
 | South African formats (R1 250 000, 16 Dec 2026, 082 123 4567) | `src/lib/format.ts` |
 | All on-screen words (ready for Afrikaans later) | `src/copy/en.ts` |
 
+## Phase 2: Development website
+
+| Part | Where |
+|---|---|
+| The public site, e.g. `/s/st-helena-views` (or the development's own web address) | `src/app/s/[site]/` |
+| Tappable stand plan, registration form | `src/components/site/` |
+| Public data functions and registration (database) | `supabase/migrations/20261216000002_public_site.sql` |
+| Welcome, new-lead and Hello Bond emails | `src/copy/emails.ts`, `src/lib/email/send.ts` |
+| Privacy notice (`/privacy` on the development's address) | `src/app/s/[site]/privacy/` |
+| Tests: the public site never shows private fields; registrations | `tests/db/public-site.test.ts`, `tests/unit/registration.test.ts` |
+
 ## Roles
 
 - **Platform admin**: sees and manages everything.

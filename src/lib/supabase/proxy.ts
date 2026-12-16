@@ -5,6 +5,34 @@ import { NextResponse, type NextRequest } from "next/server";
 const PROTECTED_PREFIXES = ["/app"];
 
 /**
+ * Hosts that serve the agent app. Any other host (for example
+ * sthelenaviews.johannolan.co.za) is a development's public website.
+ */
+function isAppHost(host: string): boolean {
+  const hostname = host.split(":")[0].toLowerCase();
+  const appHosts = (process.env.APP_HOSTS ?? "")
+    .split(",")
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean);
+  return (
+    appHosts.includes(hostname) ||
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname.endsWith(".netlify.app")
+  );
+}
+
+/** On a development's own web address, show its public site. */
+export function rewriteDevelopmentHost(request: NextRequest): NextResponse | null {
+  const host = request.headers.get("host") ?? "";
+  if (!host || isAppHost(host)) return null;
+  const hostname = host.split(":")[0].toLowerCase();
+  const url = request.nextUrl.clone();
+  url.pathname = `/s/${hostname}${request.nextUrl.pathname === "/" ? "" : request.nextUrl.pathname}`;
+  return NextResponse.rewrite(url);
+}
+
+/**
  * Runs before every page: keeps the login session fresh and sends signed-out
  * visitors from the agent app to the sign-in page.
  */

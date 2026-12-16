@@ -1,7 +1,10 @@
 import type { NextRequest } from "next/server";
-import { updateSession } from "@/lib/supabase/proxy";
+import { rewriteDevelopmentHost, updateSession } from "@/lib/supabase/proxy";
 
 export async function proxy(request: NextRequest) {
+  // A development's own web address shows its public website; no login needed.
+  const site = rewriteDevelopmentHost(request);
+  if (site) return site;
   return updateSession(request);
 }
 
