@@ -18,10 +18,22 @@ The full brief is in [CLAUDE.md](CLAUDE.md). Choices made along the way are in
 | Test logins (local only) | `supabase/seeds/03_local_logins.sql` |
 | St Helena Views price list, 11 Dec 2026 (275 stands) | `data/price-lists/` |
 | Price list importer | `scripts/import-price-list.ts`, `src/lib/price-list/` |
+| St Helena Views stand boundaries (site plan) and importer | `data/site-plans/`, `scripts/import-site-plan.ts` |
 | Test: one organisation can't see or change another's data | `tests/db/tenant-isolation.test.ts` |
 | Sign-in, and a signed-in overview page | `src/app/` |
 | South African formats (R1 250 000, 16 Dec 2026, 082 123 4567) | `src/lib/format.ts` |
 | All on-screen words (ready for Afrikaans later) | `src/copy/en.ts` |
+
+## Phase 2: Development website
+
+| Part | Where |
+|---|---|
+| The public site, e.g. `/s/st-helena-views` (or the development's own web address) | `src/app/s/[site]/` |
+| Tappable stand plan, registration form | `src/components/site/` |
+| Public data functions and registration (database) | `supabase/migrations/20261216000002_public_site.sql` |
+| Welcome, new-lead and Hello Bond emails | `src/copy/emails.ts`, `src/lib/email/send.ts` |
+| Privacy notice (`/privacy` on the development's address) | `src/app/s/[site]/privacy/` |
+| Tests: the public site never shows private fields; registrations | `tests/db/public-site.test.ts`, `tests/unit/registration.test.ts` |
 
 ## Roles
 
@@ -40,6 +52,7 @@ cp .env.example .env.local
 npx supabase start          # prints the local URL and publishable key: put them in .env.local
 npx supabase db reset       # creates the tables and loads the seed data
 npm run import:price-list -- data/price-lists/st-helena-views-2026-12-11.csv --development st-helena-views --date 2026-12-11
+npm run import:site-plan -- data/site-plans/st-helena-views.json
 npm run dev                 # open http://localhost:3000
 ```
 

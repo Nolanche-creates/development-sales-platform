@@ -35,6 +35,8 @@ jobs:
         run: npm run db:setup-plain
       - name: Load the St Helena Views price list
         run: npm run import:price-list -- data/price-lists/st-helena-views-2026-12-11.csv --development st-helena-views --date 2026-12-11
+      - name: Load the St Helena Views site plan
+        run: npm run import:site-plan -- data/site-plans/st-helena-views.json
       - name: Organisation separation tests
         run: npm run test:db
       - name: Build
