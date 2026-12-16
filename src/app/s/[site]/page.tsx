@@ -1,5 +1,6 @@
 import { Suspense, type CSSProperties } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { copy } from "@/copy/en";
 import { EnquiryProvider } from "@/components/site/enquiry-context";
@@ -53,8 +54,14 @@ async function SiteContent({ params }: { params: PageProps<"/s/[site]">["params"
           </a>
         </header>
 
-        <section className="bg-black px-5 pt-12 pb-16 text-white">
-          <div className="mx-auto max-w-3xl">
+        <section className="relative overflow-hidden bg-black px-5 pt-12 pb-16 text-white">
+          {c.hero_image && (
+            <>
+              <Image src={c.hero_image} alt="" fill priority sizes="100vw" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80" />
+            </>
+          )}
+          <div className={`relative mx-auto max-w-3xl ${c.hero_image ? "pt-24" : ""}`}>
             {dev.area && <p className="text-sm uppercase tracking-widest text-[var(--site-accent)]">{dev.area}</p>}
             <h1 className="mt-3 font-script text-6xl leading-none sm:text-7xl">{dev.public_name}</h1>
             {c.tagline && <p className="mt-5 text-xl">{c.tagline}</p>}
@@ -94,7 +101,7 @@ async function SiteContent({ params }: { params: PageProps<"/s/[site]">["params"
           </section>
 
           {houseOptions.length > 0 && (
-            <section>
+            <section id="designs">
               <h2 className="font-script text-4xl">{copy.site.houseOptionsTitle}</h2>
               <p className="mt-2">{copy.site.houseOptionsIntro}</p>
               <ul className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -158,6 +165,16 @@ async function SiteContent({ params }: { params: PageProps<"/s/[site]">["params"
                 {formatPhone(dev.organisation.phone)}
               </a>
             )}
+            {dev.organisation.website && (
+              <a href={`https://${dev.organisation.website.replace(/^https?:\/\//, "")}`} className="underline underline-offset-4">
+                {dev.organisation.website}
+              </a>
+            )}
+            {dev.organisation.legal_lines.map((line) => (
+              <p key={line} className="text-xs text-white/60">
+                {line}
+              </p>
+            ))}
             <a href={privacyHref} className="mt-4 underline underline-offset-4">
               {copy.site.privacyNotice}
             </a>
@@ -170,7 +187,13 @@ async function SiteContent({ params }: { params: PageProps<"/s/[site]">["params"
 
 function HouseOptionCard({ option: h }: { option: PublicHouseOption }) {
   return (
-    <li className="flex flex-col rounded-2xl border-2 border-black p-5">
+    <li className="flex flex-col overflow-hidden rounded-2xl border-2 border-black">
+      {h.images[0] && (
+        <div className="relative aspect-[4/3] w-full bg-neutral-100">
+          <Image src={h.images[0]} alt={h.name} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-5">
       <h3 className="font-script text-3xl">{h.name}</h3>
       <dl className="mt-3 flex flex-col gap-1">
         <div className="flex justify-between gap-2">
@@ -192,7 +215,17 @@ function HouseOptionCard({ option: h }: { option: PublicHouseOption }) {
         )}
       </dl>
       {h.description && <p className="mt-3 text-sm">{h.description}</p>}
-      <p className="mt-auto pt-4 text-lg font-bold">{h.price !== null ? formatRand(h.price) : copy.site.priceOnRequest}</p>
+      <div className="mt-auto pt-4">
+        {h.package_price_from !== null ? (
+          <p>
+            <span className="block text-xs uppercase tracking-wide">{copy.site.packageFrom}</span>
+            <span className="text-xl font-bold">{formatRand(h.package_price_from)}</span>
+          </p>
+        ) : (
+          <p className="text-lg font-bold">{h.price !== null ? formatRand(h.price) : copy.site.priceOnRequest}</p>
+        )}
+      </div>
+      </div>
     </li>
   );
 }

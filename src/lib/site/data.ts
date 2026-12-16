@@ -5,6 +5,7 @@ import type { StandStatus } from "@/lib/domain";
 
 export type SiteContent = {
   tagline?: string;
+  hero_image?: string;
   intro?: string[];
   location?: { title?: string; text?: string };
   highlights?: string[];
@@ -28,6 +29,8 @@ export type Site = {
     phone: string | null;
     contact_email: string | null;
     brokerage: string | null;
+    website: string | null;
+    legal_lines: string[];
   };
 };
 
@@ -55,6 +58,7 @@ export type PublicHouseOption = {
   size_includes_garage: boolean | null;
   description: string | null;
   price: number | null;
+  package_price_from: number | null;
   images: string[];
 };
 
@@ -95,6 +99,7 @@ export async function getSite(site: string): Promise<SiteData | null> {
       ...h,
       size_m2: toNumber(h.size_m2),
       price: toNumber(h.price),
+      package_price_from: toNumber(h.package_price_from),
     })),
   };
 }

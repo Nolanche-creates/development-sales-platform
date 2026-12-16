@@ -11,6 +11,11 @@
 -- Registrations go through register_interest(), which only trusted server
 -- code (the service role) may call.
 
+-- House designs are often sold as an all-in plot-and-plan package, priced
+-- "from" the cheapest stand. Kept separate from the house-only price.
+alter table public.house_options
+  add column package_price_from numeric(12, 2) check (package_price_from >= 0);
+
 -- Which developments a public site may show: draft (for previewing, kept out
 -- of search engines) and live. Closed developments disappear.
 create or replace function private.site_development_id(site text)
@@ -68,7 +73,9 @@ as $$
       'slug', o.slug,
       'phone', o.phone,
       'contact_email', o.contact_email,
-      'brokerage', o.brand_settings ->> 'brokerage'
+      'brokerage', o.brand_settings ->> 'brokerage',
+      'website', o.brand_settings ->> 'website',
+      'legal_lines', coalesce(o.brand_settings -> 'legal_lines', '[]'::jsonb)
     )
   )
   from public.developments d
@@ -109,6 +116,7 @@ returns table (
   size_includes_garage boolean,
   description text,
   price numeric,
+  package_price_from numeric,
   images text[]
 )
 language sql
@@ -117,7 +125,7 @@ security definer
 set search_path = ''
 as $$
   select h.id, h.name, h.bedrooms, h.bathrooms, h.garage, h.size_m2, h.size_includes_garage,
-         h.description, h.price, h.images
+         h.description, h.price, h.package_price_from, h.images
   from public.house_options h
   where h.development_id = private.site_development_id(site)
   order by h.sort_order, h.name;
