@@ -172,3 +172,11 @@ Platform admin can create an organisation, invite an agent, set up a development
 - Johan's reply-to email and the welcome email wording.
 - Option A bedroom count and the house option prices.
 - Which stand statuses the public Kapteinskloof site should show.
+
+---
+
+## Notes for developers
+
+- Next.js version rules: see [AGENTS.md](AGENTS.md).
+- Setup and commands: see [README.md](README.md). Decisions log: [docs/DECISIONS.md](docs/DECISIONS.md).
+- Every new table in `public` must have row-level security; `tests/db/tenant-isolation.test.ts` fails if one doesn't.
