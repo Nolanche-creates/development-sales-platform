@@ -11,7 +11,8 @@
     "test": "node --import tsx --test \"tests/unit/**/*.test.ts\"",
     "test:db": "node --import tsx --test \"tests/db/**/*.test.ts\"",
     "db:setup-plain": "tsx scripts/setup-plain-db.ts",
-    "import:price-list": "tsx scripts/import-price-list.ts"
+    "import:price-list": "tsx scripts/import-price-list.ts",
+    "import:site-plan": "tsx scripts/import-site-plan.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

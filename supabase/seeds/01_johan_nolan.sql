@@ -5,12 +5,19 @@
 --
 -- Safe to run more than once.
 
-insert into public.organisations (id, name, slug, phone, brand_settings, is_demo)
+insert into public.organisations (
+  id, name, slug, contact_email, reply_to_email, phone, hello_bond_email, brand_settings, is_demo
+)
 values (
   '10000000-0000-4000-8000-000000000001',
   'Johan Nolan | eXp Realty',
   'johan-nolan',
+  -- New-lead notifications go here, and buyers' replies to the welcome email land here.
+  'johan.nolan@expsouthafrica.co.za',
+  'johan.nolan@expsouthafrica.co.za',
   '+27 79 457 7401',
+  -- Hello Bond referrals (only when the buyer ticks the box).
+  'info@hellobond.co.za',
   '{
     "brokerage": "eXp Realty South Africa",
     "signature_name": "Johan Nolan",
@@ -25,6 +32,13 @@ values (
   false
 )
 on conflict (id) do nothing;
+
+-- Fill in the email addresses on a database that was set up before they were known.
+update public.organisations
+set contact_email = coalesce(contact_email, 'johan.nolan@expsouthafrica.co.za'),
+    reply_to_email = coalesce(reply_to_email, 'johan.nolan@expsouthafrica.co.za'),
+    hello_bond_email = coalesce(hello_bond_email, 'info@hellobond.co.za')
+where id = '10000000-0000-4000-8000-000000000001';
 
 insert into public.developments (
   id, organisation_id, name, public_name, developer_name, area, slug, subdomain, theme, status
