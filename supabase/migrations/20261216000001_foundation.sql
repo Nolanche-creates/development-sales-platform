@@ -95,6 +95,8 @@ create table public.developments (
   organisation_id uuid not null references public.organisations (id) on delete cascade,
   name text not null,                 -- internal name, e.g. "Kapteinskloof"
   public_name text not null,          -- marketing name, e.g. "St Helena Views"
+  -- The developer / seller company. INTERNAL ONLY: agents see it; the public
+  -- website, exports and buyer emails never do.
   developer_name text,                -- e.g. "West Coast Miracles (Pty) Ltd"
   area text,                          -- e.g. "St Helena Bay, West Coast"
   slug text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),

@@ -27,7 +27,8 @@ values (
   '10000000-0000-4000-8000-000000000001',
   'Kapteinskloof',
   'St Helena Views',
-  'West Coast Miracles (Pty) Ltd',
+  -- Internal only: never shown on the public site, exports or buyer emails.
+  'West Coast Miracles (Pty) Ltd / Britannia Beach Estate (Pty) Ltd',
   'St Helena Bay, West Coast',
   'st-helena-views',
   'sthelenaviews.johannolan.co.za',
